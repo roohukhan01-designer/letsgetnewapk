@@ -46,13 +46,7 @@ jobs:
         working-directory: project
         run: |
           if [ ! -s debug.keystore ]; then
-            keytool -genkeypair -v \\
-              -keystore debug.keystore \\
-              -storepass android \\
-              -alias androiddebugkey \\
-              -keypass android \\
-              -keyalg RSA -keysize 2048 -validity 10000 \\
-              -dname "CN=Android Debug,O=Android,C=US"
+            keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           fi
           test -s debug.keystore
       - name: Run unit tests and build APK
